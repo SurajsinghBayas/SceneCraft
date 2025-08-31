@@ -1,0 +1,15 @@
+<svg width="256" height="64" viewBox="0 0 256 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SceneCraft">
+  <defs>
+    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#63B3ED"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <g fill="#1B2130">
+    <rect x="4" y="6" width="52" height="52" rx="10" fill="#0F172A" stroke="#1E293B"/>
+    <rect x="12" y="14" width="36" height="36" rx="6" fill="#0B0C10" stroke="#1E293B"/>
+    <path d="M36 32l-12 7V25l12 7z" fill="url(#g)"/>
+    <path d="M46 42l-8 8" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="72" y="40" font-family="Inter, ui-sans-serif, system-ui" font-size="24" fill="#63B3ED" letter-spacing="1">SCENECRAFT</text>
+</svg>

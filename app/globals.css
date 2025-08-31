@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens via CSS variables (light defaults) */
+:root {
+  /* surfaces */
+  --bg: 255 255 255;            /* clean white */
+  --bg-muted: 248 250 255;      /* very light cool white */
+  --bg-soft: 246 248 255;       /* soft cool white */
+  --surface: 255 255 255;       /* white */
+  --surface-raised: 252 253 255;
+  --surface-hover: 245 247 255;
+  --surface-border: 228 235 250;
+
+  /* text */
+  --text: 17 24 39;             /* slate-900 */
+  --text-muted: 87 103 132;     /* slate-500 */
+  --text-subtle: 120 134 168;   /* slate-400 */
+
+  /* brand */
+  --accent: 59 130 246;         /* blue-500 */
+  --accent-strong: 37 99 235;   /* blue-600 */
+  --accent-ring: 29 78 216;     /* blue-700 */
+
+  /* state */
+  --success: 16 185 129;        /* emerald-500 */
+  --warn: 245 158 11;           /* amber-500 */
+  --danger: 239 68 68;          /* red-500 */
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 11 12 16;               /* #0B0C10 */
+  --bg-muted: 17 18 23;         /* #111217 */
+  --bg-soft: 23 25 35;          /* #171923 */
+
+  --surface: 16 18 24;          /* #101218 */
+  --surface-raised: 20 24 36;   /* #141824 */
+  --surface-hover: 27 33 48;    /* #1B2130 */
+  --surface-border: 35 42 58;   /* #232A3A */
+
+  --text: 238 242 255;          /* #EEF2FF */
+  --text-muted: 166 176 207;    /* #A6B0CF */
+  --text-subtle: 122 134 168;   /* #7A86A8 */
+
+  --accent: 99 179 237;         /* #63B3ED */
+  --accent-strong: 59 130 246;  /* #3B82F6 */
+  --accent-ring: 29 78 216;     /* #1D4ED8 */
+
+  --success: 16 185 129;        /* #10B981 */
+  --warn: 245 158 11;           /* #F59E0B */
+  --danger: 239 68 68;          /* #EF4444 */
+
+  color-scheme: dark;
+}
+
+html, body, #__next { height: 100%; }
+
+body {
+  @apply bg-bg text-text antialiased;
+}
+
+/* Minimal theme-aware preloader overlay */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--bg));
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity .25s ease;
+}
+.preloader-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Light mode background: subtle white + blue gradient to lift the canvas */
+html:not(.dark) body {
+  /* keep solid color as fallback from bg-bg */
+  background-color: #ffffff;
+  background-image: none;
+}
+
+.card {
+  @apply bg-surface rounded-xl border border-surface-border shadow-soft shadow-black/40 hover:border-accent/20 transition-colors;
+}
+
+.btn {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium border border-surface-border bg-surface text-text transition-[background-color,border-color,transform,box-shadow] duration-200 ease-out select-none;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50;
+  transform: translateZ(0);
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.btn:hover { @apply bg-surface-hover; box-shadow: 0 10px 28px rgba(0,0,0,.32); }
+.btn:active { transform: translateY(1px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.btn:disabled { @apply opacity-60 cursor-not-allowed; box-shadow: none; }
+
+.btn-primary {
+  @apply text-black border-transparent;
+  background-color: rgb(var(--accent));
+  box-shadow: 0 10px 28px rgba(59,130,246,.35);
+}
+.btn-primary:hover { background-color: rgb(var(--accent-strong)); box-shadow: 0 18px 40px rgba(59,130,246,.42); }
+.btn-primary:active { box-shadow: 0 10px 28px rgba(59,130,246,.35); }
+
+/* Variants */
+.btn-ghost { @apply bg-transparent border-surface-border text-text-muted hover:text-text; }
+.btn-outline { @apply bg-transparent text-accent border-accent hover:bg-accent/10; }
+.btn-success { @apply bg-success text-black border-transparent; box-shadow: 0 10px 28px rgba(16,185,129,.3); }
+.btn-danger { @apply bg-danger text-white border-transparent; box-shadow: 0 10px 28px rgba(239,68,68,.3); }
+
+/* Sizes */
+.btn-sm { @apply h-8 px-3 text-xs rounded-md; }
+.btn-lg { @apply h-12 px-6 text-base rounded-xl; }
+
+/* Mobile tweaks */
+@media (max-width: 640px) {
+  h1 { font-size: 1.75rem; line-height: 1.15; }
+  h2 { font-size: 1.375rem; }
+  .chip { font-size: 10px; }
+  .btn { padding-left: .875rem; padding-right: .875rem; }
+  section { padding-left: 1rem !important; padding-right: 1rem !important; }
+}
+.btn-icon { @apply h-9 w-9 p-0 rounded-lg; }
+
+.input {
+  @apply w-full rounded-lg bg-surface border border-surface-border px-4 py-2 text-text placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent-ring/60;
+}
+
+.chip { @apply px-2 py-1 rounded-md bg-surface-hover text-text-muted text-xs border border-surface-border; }
+
+/* subtle scrollbar */
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-thumb { background: #81a6ff; border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Floating 3D navbar */
+.nav-float-3d {
+  @apply rounded-xl border shadow-soft;
+  position: relative;
+  /* Light mode: crisp glass with subtle blue tint */
+  background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(59,130,246,0.10));
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-color: rgba(59, 130, 246, 0.22); /* blue-500/22 */
+  transform: translateZ(0);
+  box-shadow: 0 20px 60px rgba(2, 6, 23, 0.12), inset 0 1px 0 rgba(255,255,255,0.65);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .2s ease, border-color .2s ease;
+}
+.nav-float-3d::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  /* add a faint inner blue ring for light mode */
+  box-shadow: inset 0 0 0 1px rgba(59,130,246,0.10);
+}
+.nav-float-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 80px rgba(2, 6, 23, 0.18), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* Dark mode overrides to keep deep glass look */
+.dark .nav-float-3d {
+  background: rgba(16, 18, 24, 0.55);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  border-color: rgba(35, 42, 58, 0.7);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.dark .nav-float-3d::before {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+.dark .nav-float-3d:hover {
+  box-shadow: 0 28px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* Shiny yellow outline button for Buy Me a Coffee */
+.btn.bmc-shiny {
+  position: relative;
+  border-color: #FACC15; /* yellow-400 */
+  color: #FACC15;
+  background-color: transparent;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.8) inset, 0 10px 26px rgba(250, 204, 21, 0.25);
+  overflow: hidden;
+}
+.btn.bmc-shiny:hover {
+  border-color: #F59E0B; /* amber-500 */
+  color: #FDE68A; /* yellow-200 */
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.9) inset, 0 16px 36px rgba(250, 204, 21, 0.4);
+}
+.btn.bmc-shiny::after {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -50%;
+  width: 200%;
+  height: 400%;
+  background: linear-gradient(120deg,
+    rgba(250, 204, 21, 0.0) 0%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.25) 55%,
+    rgba(250, 204, 21, 0.0) 100%);
+  transform: translateX(-60%) rotate(20deg);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+.btn.bmc-shiny:hover::after {
+  transform: translateX(60%) rotate(20deg);
+}
+
