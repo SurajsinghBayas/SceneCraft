@@ -134,3 +134,18 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# ─── Python Backend ───────────────────────────────────────────────────────────
+backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+
+# Manim tmp scripts (auto-generated, not needed in git)
+tmp/
+*.mp4
+
+# Rendered videos (too large for git, served from disk on EC2)
+public/videos/
